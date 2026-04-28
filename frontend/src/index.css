@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Adds a moving data-flow effect to our map routes */
+.path-flow-normal {
+  stroke-dasharray: 15, 15;
+  animation: flow 20s linear infinite;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.path-flow-rerouted {
+  stroke-dasharray: 15, 15;
+  animation: flow 15s linear infinite; /* Faster to indicate urgency */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes flow {
+  100% {
+    stroke-dashoffset: -1000;
+  }
+}
